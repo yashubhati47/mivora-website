@@ -1,0 +1,20 @@
+[
+  {
+    "id": "MIV-MXIXLP8QE62D",
+    "type": "quote",
+    "label": "Bulk Order / Quote",
+    "status": "new",
+    "createdAt": "2026-12-11T11:57:38.187Z",
+    "data": {
+      "name": "yashpal bhati",
+      "company": "M S AGENCIES",
+      "email": "yashpalbhati47@gmail.com",
+      "phone": "+918290074816",
+      "customerType": "Hotel / Restaurant",
+      "city": "Navi Mumbai Municipal Corporation (Thane Zone-2)",
+      "items": {
+        "250": 50
+      }
+    }
+  }
+]
