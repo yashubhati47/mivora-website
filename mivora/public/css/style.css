@@ -274,3 +274,12 @@ html,body{overflow-x:clip}
   nav{height:100vh;height:100dvh}
   nav.open{display:block}
 }
+/* compact mobile menu: floating card under the header */
+@media(max-width:980px){
+  nav{top:74px;right:12px;bottom:auto;left:auto;width:min(calc(100vw - 24px),270px);height:auto;max-height:calc(100dvh - 90px);padding:.6rem;border-radius:26px;background:#fff;box-shadow:0 20px 50px -10px rgba(2,62,138,.45);transform:translateY(-14px) scale(.94);transform-origin:top right;opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility 0s .4s}
+  nav.open{transform:none;opacity:1;visibility:visible;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+  nav ul{gap:.1rem}
+  nav a,.sub-btn{padding:.55rem .9rem;font-size:.9rem}
+  .has-sub.open .sub{max-height:300px;padding:.25rem}.sub a{font-size:.85rem;padding:.45rem .8rem}
+  .cta-li{margin-top:.4rem}.cta-li .btn{padding:.6rem 1rem}
+}
