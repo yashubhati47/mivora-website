@@ -12,6 +12,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const data = require('./src/data');
+const mailer = require('./src/mailer');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC = path.join(__dirname, 'public');
@@ -139,8 +140,10 @@ async function api(req, res, url) {
     const { errors, out } = validate(m[1], body);
     if (Object.keys(errors).length) return json(res, 422, { ok: false, error: 'Please correct the highlighted fields.', errors }, req);
     const id = 'MIV-' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(2).toString('hex').toUpperCase();
-    db.push({ id, type: m[1], label: SCHEMAS[m[1]].label, status: 'new', createdAt: new Date().toISOString(), data: out });
+    const rec = { id, type: m[1], label: SCHEMAS[m[1]].label, status: 'new', createdAt: new Date().toISOString(), data: out };
+    db.push(rec);
     await persist();
+    mailer.notify(rec).then(ok => ok && console.log('[mail] notification sent for', id)).catch(e => console.error('[mail] failed for', id, '-', e.message));
     return json(res, 201, { ok: true, id }, req);
   }
 
@@ -198,6 +201,7 @@ function serveStatic(req, res, url) {
   });
 }
 
+console.log(mailer.enabled() ? '[mail] email notifications ON' : '[mail] email notifications OFF (set SMTP_HOST, SMTP_USER, SMTP_PASS to enable)');
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
